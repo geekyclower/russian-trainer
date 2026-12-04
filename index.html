@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Russian Phrase Trainer</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .hint {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .sentence-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            max-width: 800px;
+        }
+        .word-card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 16px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+            user-select: none;
+            min-width: 80px;
+        }
+        .word-card:hover {
+            border-color: #a855f7;
+            background-color: #25202b;
+            transform: translateY(-2px);
+        }
+        .word-card:active {
+            transform: scale(0.96);
+        }
+        .en-word {
+            font-size: 15px;
+            color: #9ca3af;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #2e2e2e;
+            padding-bottom: 8px;
+        }
+        .ru-word {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .transcription {
+            font-size: 14px;
+            color: #c084fc;
+            font-family: monospace;
+        }
+        .full-btn {
+            margin-top: 35px;
+            background-color: #9333ea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .full-btn:hover {
+            background-color: #7e22ce;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hint">Click on any Russian word to hear how it sounds</div>
+
+    <div class="sentence-container">
+        <div class="word-card" onclick="speak('Я')">
+            <div class="en-word">I</div>
+            <div class="ru-word">Я</div>
+            <div class="transcription">[ya]</div>
+        </div>
+
+        <div class="word-card" onclick="speak('люблю')">
+            <div class="en-word">love</div>
+            <div class="ru-word">люблю</div>
+            <div class="transcription">[lyoo-BLYOO]</div>
+        </div>
+
+        <div class="word-card" onclick="speak('котов')">
+            <div class="en-word">cats</div>
+            <div class="ru-word">котов</div>
+            <div class="transcription">[ka-TOF]</div>
+        </div>
+
+        <div class="word-card" onclick="speak('и')">
+            <div class="en-word">and</div>
+            <div class="ru-word">и</div>
+            <div class="transcription">[ee]</div>
+        </div>
+
+        <div class="word-card" onclick="speak('другие')">
+            <div class="en-word">other</div>
+            <div class="ru-word">другие</div>
+            <div class="transcription">[droo-GEE-ye]</div>
+        </div>
+
+        <div class="word-card" onclick="speak('вещи')">
+            <div class="en-word">things</div>
+            <div class="ru-word">вещи</div>
+            <div class="transcription">[VYE-shchee]</div>
+        </div>
+    </div>
+
+    <button class="full-btn" onclick="speak('Я люблю котов и другие вещи')">🔊 Listen to the full sentence</button>
+	<script>
+        function speak(text) {
+            // Останавливаем текущую озвучку, если кликнули быстро несколько раз
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ru-RU';
+            // Чуть замедляем темп, чтобы новичку было проще разобрать звуки
+            utterance.rate = 0.85; 
+
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+
+</body>
+</html>
