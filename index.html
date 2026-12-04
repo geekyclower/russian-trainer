@@ -1,145 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Russian Phrase Trainer</title>
-    <style>
-        body {
-            background-color: #121212;
-            color: #e0e0e0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-        .hint {
-            color: #888;
-            font-size: 14px;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        .sentence-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            justify-content: center;
-            max-width: 800px;
-        }
-        .word-card {
-            background-color: #1e1e1e;
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 16px 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-            user-select: none;
-            min-width: 80px;
-        }
-        .word-card:hover {
-            border-color: #a855f7;
-            background-color: #25202b;
-            transform: translateY(-2px);
-        }
-        .word-card:active {
-            transform: scale(0.96);
-        }
-        .en-word {
-            font-size: 15px;
-            color: #9ca3af;
-            margin-bottom: 10px;
-            border-bottom: 1px solid #2e2e2e;
-            padding-bottom: 8px;
-        }
-        .ru-word {
-            font-size: 24px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-        .transcription {
-            font-size: 14px;
-            color: #c084fc;
-            font-family: monospace;
-        }
-        .full-btn {
-            margin-top: 35px;
-            background-color: #9333ea;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        .full-btn:hover {
-            background-color: #7e22ce;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Russian Phrase Trainer</title>
+<style>
+body {
+background-color: #121212;
+color: #e0e0e0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 100vh;
+margin: 0;
+padding: 20px;
+box-sizing: border-box;
+}
+.top-controls {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+justify-content: center;
+margin-bottom: 24px;
+max-width: 820px;
+}
+.phrase-tab {
+background-color: #1e1e1e;
+color: #b0b0b0;
+border: 1px solid #333;
+padding: 8px 16px;
+border-radius: 20px;
+font-size: 14px;
+cursor: pointer;
+transition: all 0.2s;
+}
+.phrase-tab:hover {
+border-color: #a855f7;
+color: #fff;
+}
+.phrase-tab.active {
+background-color: #9333ea;
+border-color: #9333ea;
+color: #fff;
+font-weight: 600;
+}
+.hint {
+color: #888;
+font-size: 14px;
+margin-bottom: 24px;
+text-align: center;
+}
+.sentence-container {
+display: flex;
+flex-wrap: wrap;
+gap: 14px;
+justify-content: center;
+max-width: 850px;
+min-height: 130px;
+}
+.word-card {
+background-color: #1e1e1e;
+border: 1px solid #333;
+border-radius: 12px;
+padding: 16px 20px;
+text-align: center;
+cursor: pointer;
+transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+user-select: none;
+min-width: 85px;
+}
+.word-card:hover {
+border-color: #a855f7;
+background-color: #25202b;
+transform: translateY(-2px);
+}
+.word-card:active {
+transform: scale(0.96);
+}
+.en-word {
+font-size: 15px;
+color: #9ca3af;
+margin-bottom: 10px;
+border-bottom: 1px solid #2e2e2e;
+padding-bottom: 8px;
+transition: opacity 0.2s;
+}
+.ru-word {
+font-size: 24px;
+font-weight: 700;
+color: #ffffff;
+margin-bottom: 6px;
+}
+.transcription {
+font-size: 14px;
+color: #c084fc;
+font-family: monospace;
+transition: opacity 0.2s;
+}
+body.hide-hints .en-word,
+body.hide-hints .transcription {
+opacity: 0;
+}
+.bottom-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+justify-content: center;
+margin-top: 35px;
+}
+.btn {
+border: none;
+padding: 12px 22px;
+border-radius: 8px;
+font-size: 15px;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.2s, border-color 0.2s;
+}
+.full-btn {
+background-color: #9333ea;
+color: white;
+}
+.full-btn:hover {
+background-color: #7e22ce;
+}
+.toggle-btn {
+background-color: #1e1e1e;
+color: #e0e0e0;
+border: 1px solid #444;
+}
+.toggle-btn:hover {
+border-color: #a855f7;
+}
+.toggle-btn.active {
+background-color: #2e1065;
+border-color: #a855f7;
+color: #e9d5ff;
+}
+</style>
 </head>
 <body>
 
-    <div class="hint">Click on any Russian word to hear how it sounds</div>
+<div class="top-controls" id="tabs"></div>
 
-    <div class="sentence-container">
-        <div class="word-card" onclick="speak('Я')">
-            <div class="en-word">I</div>
-            <div class="ru-word">Я</div>
-            <div class="transcription">[ya]</div>
-        </div>
+<div class="hint">Click on any Russian word to hear how it sounds</div>
 
-        <div class="word-card" onclick="speak('люблю')">
-            <div class="en-word">love</div>
-            <div class="ru-word">люблю</div>
-            <div class="transcription">[lyoo-BLYOO]</div>
-        </div>
+<div class="sentence-container" id="sentence"></div>
 
-        <div class="word-card" onclick="speak('котов')">
-            <div class="en-word">cats</div>
-            <div class="ru-word">котов</div>
-            <div class="transcription">[ka-TOF]</div>
-        </div>
+<div class="bottom-actions">
+<button class="btn full-btn" id="fullBtn">Listen to the full sentence</button>
+<button class="btn toggle-btn" id="hintToggleBtn">Hide hints (Test yourself)</button>
+</div>
 
-        <div class="word-card" onclick="speak('и')">
-            <div class="en-word">and</div>
-            <div class="ru-word">и</div>
-            <div class="transcription">[ee]</div>
-        </div>
+<script>
+const phrases = [
+{
+title: "Cats and things",
+fullRu: "Я люблю котов и другие вещи",
+words: [
+{ en: "I", ru: "Я", tr: "[ya]" },
+{ en: "love", ru: "люблю", tr: "[lyoo-BLYOO]" },
+{ en: "cats", ru: "котов", tr: "[ka-TOF]" },
+{ en: "and", ru: "и", tr: "[ee]" },
+{ en: "other", ru: "другие", tr: "[droo-GEE-ye]" },
+{ en: "things", ru: "вещи", tr: "[VYE-shchee]" }
+]
+},
+{
+title: "Hi, how are you",
+fullRu: "Привет, как у тебя дела?",
+words: [
+{ en: "Hi", ru: "Привет", tr: "[pree-VYET]" },
+{ en: "how", ru: "как", tr: "[kak]" },
+{ en: "you have", ru: "у тебя", tr: "[oo tee-BYA]" },
+{ en: "things / doing", ru: "дела", tr: "[dee-LA]" }
+]
+},
+{
+title: "I really like it",
+fullRu: "Мне это очень нравится",
+words: [
+{ en: "To me", ru: "Мне", tr: "[mnye]" },
+{ en: "this", ru: "это", tr: "[EH-ta]" },
+{ en: "very / really", ru: "очень", tr: "[O-cheen]" },
+{ en: "is pleasing (like)", ru: "нравится", tr: "[NRA-veet-sya]" }
+]
+},
+{
+title: "Wait a second",
+fullRu: "Подожди секунду",
+words: [
+{ en: "Wait", ru: "Подожди", tr: "[pa-dazh-DEE]" },
+{ en: "a second", ru: "секунду", tr: "[see-KOON-doo]" }
+]
+},
+{
+title: "What is this",
+fullRu: "Что это такое?",
+words: [
+{ en: "What", ru: "Что", tr: "[shto]" },
+{ en: "this", ru: "это", tr: "[EH-ta]" },
+{ en: "such (is)", ru: "такое", tr: "[ta-KO-ye]" }
+]
+}
+];
 
-        <div class="word-card" onclick="speak('другие')">
-            <div class="en-word">other</div>
-            <div class="ru-word">другие</div>
-            <div class="transcription">[droo-GEE-ye]</div>
-        </div>
+let currentIndex = 0;
 
-        <div class="word-card" onclick="speak('вещи')">
-            <div class="en-word">things</div>
-            <div class="ru-word">вещи</div>
-            <div class="transcription">[VYE-shchee]</div>
-        </div>
-    </div>
+function speak(text) {
+if (!("speechSynthesis" in window)) return;
+window.speechSynthesis.cancel();
 
-    <button class="full-btn" onclick="speak('Я люблю котов и другие вещи')">🔊 Listen to the full sentence</button>
-	<script>
-        function speak(text) {
-            // Останавливаем текущую озвучку, если кликнули быстро несколько раз
-            window.speechSynthesis.cancel();
+const utterance = new SpeechSynthesisUtterance(text);
+utterance.lang = "ru-RU";
+utterance.rate = 0.85;
 
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'ru-RU';
-            // Чуть замедляем темп, чтобы новичку было проще разобрать звуки
-            utterance.rate = 0.85; 
+const voices = window.speechSynthesis.getVoices();
+const ruVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ru"));
+if (ruVoice) {
+utterance.voice = ruVoice;
+}
 
-            window.speechSynthesis.speak(utterance);
-        }
-    </script>
+window.speechSynthesis.speak(utterance);
+}
+
+function renderTabs() {
+const tabsEl = document.getElementById("tabs");
+tabsEl.innerHTML = "";
+
+phrases.forEach((phrase, index) => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "phrase-tab" + (index === currentIndex ? " active" : "");
+btn.textContent = phrase.title;
+btn.addEventListener("click", () => {
+currentIndex = index;
+renderTabs();
+renderSentence();
+});
+tabsEl.appendChild(btn);
+});
+}
+
+function renderSentence() {
+const phrase = phrases[currentIndex];
+const container = document.getElementById("sentence");
+container.innerHTML = "";
+
+phrase.words.forEach(word => {
+const card = document.createElement("div");
+card.className = "word-card";
+card.addEventListener("click", () => speak(word.ru));
+
+const enEl = document.createElement("div");
+enEl.className = "en-word";
+enEl.textContent = word.en;
+
+const ruEl = document.createElement("div");
+ruEl.className = "ru-word";
+ruEl.textContent = word.ru;
+
+const trEl = document.createElement("div");
+trEl.className = "transcription";
+trEl.textContent = word.tr;
+
+card.appendChild(enEl);
+card.appendChild(ruEl);
+card.appendChild(trEl);
+container.appendChild(card);
+});
+
+const fullBtn = document.getElementById("fullBtn");
+fullBtn.onclick = () => speak(phrase.fullRu);
+}
+
+function toggleHints() {
+const isHidden = document.body.classList.toggle("hide-hints");
+const btn = document.getElementById("hintToggleBtn");
+btn.classList.toggle("active", isHidden);
+btn.textContent = isHidden ? "Show hints" : "Hide hints (Test yourself)";
+}
+
+document.getElementById("hintToggleBtn").addEventListener("click", toggleHints);
+
+if ("speechSynthesis" in window && speechSynthesis.onvoiceschanged !== undefined) {
+speechSynthesis.onvoiceschanged = () => {};
+}
+
+renderTabs();
+renderSentence();
+</script>
 
 </body>
 </html>
